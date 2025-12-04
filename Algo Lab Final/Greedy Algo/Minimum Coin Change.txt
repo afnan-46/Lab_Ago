@@ -1,0 +1,52 @@
+#include <iostream>
+using namespace std;
+
+void sortDescending(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] < arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    int n, amount;
+
+    cout << "Enter number of coin types: ";
+    cin >> n;
+
+    int coins[n];
+
+    cout << "Enter coin values: ";
+    for (int i = 0; i < n; i++) {
+        cin >> coins[i];
+    }
+
+    cout << "Enter amount to make: ";
+    cin >> amount;
+
+    sortDescending(coins, n);
+
+    int count = 0;  
+
+    cout << "\nCoins Used:\n";
+
+    for (int i = 0; i < n; i++) {
+        while (amount >= coins[i]) {
+            amount -= coins[i];
+            cout << coins[i] << " ";
+            count++;
+        }
+    }
+
+    cout << "\n\nMinimum Coins Required = " << count << endl;
+
+    if (amount != 0)
+        cout << "Cannot make the exact amount with given coins.\n";
+
+    return 0;
+}

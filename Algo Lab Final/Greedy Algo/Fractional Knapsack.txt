@@ -1,0 +1,61 @@
+#include <iostream>
+using namespace std;
+void swapFloat(float &a, float &b) {
+    float temp = a;
+    a = b;
+    b = temp;
+}
+void swapInt(int &a, int &b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+int main() {
+    int n;
+    float capacity;
+
+    cout << "Enter number of items: ";
+    cin >> n;
+
+    float profit[n], weight[n], ratio[n];
+
+    cout << "Enter profits of items:\n";
+    for (int i = 0; i < n; i++)
+        cin >> profit[i];
+
+    cout << "Enter weights of items:\n";
+    for (int i = 0; i < n; i++)
+        cin >> weight[i];
+
+    cout << "Enter knapsack capacity: ";
+    cin >> capacity;
+
+    for (int i = 0; i < n; i++)
+        ratio[i] = profit[i] / weight[i];
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (ratio[j] < ratio[j + 1]) {
+                swapFloat(ratio[j], ratio[j + 1]);
+                swapFloat(profit[j], profit[j + 1]);
+                swapFloat(weight[j], weight[j + 1]);
+            }
+        }
+    }
+
+    float totalProfit = 0.0;
+
+    for (int i = 0; i < n; i++) {
+        if (capacity >= weight[i]) {
+            capacity -= weight[i];
+            totalProfit += profit[i];
+        } else {
+            totalProfit += ratio[i] * capacity;
+            break;
+        }
+    }
+
+    cout << "\nMaximum Profit = " << totalProfit << endl;
+
+    return 0;
+}

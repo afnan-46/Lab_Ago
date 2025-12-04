@@ -1,0 +1,13 @@
+#include <iostream>
+using namespace std;
+int main() {
+int arr[] = {2, 4, 6, 8, 10};
+int n = 5;
+int minVal = arr[0]; 
+for (int i = 1; i < n; i++) {
+if (arr[i] < minVal)
+minVal = arr[i];
+}
+cout << "Minimum Element: " << minVal;
+return 0;
+}

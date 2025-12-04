@@ -1,0 +1,92 @@
+#include <iostream>
+using namespace std;
+
+#define MAX 50
+
+struct Node {
+    char ch;
+    int freq;
+    int left;
+    int right;
+};
+
+void findTwoMin(Node nodes[], int n, int &min1, int &min2) {
+    min1 = min2 = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (nodes[i].freq == -1) continue;
+
+        if (min1 == -1 || nodes[i].freq < nodes[min1].freq) {
+            min2 = min1;
+            min1 = i;
+        } else if (min2 == -1 || nodes[i].freq < nodes[min2].freq) {
+            min2 = i;
+        }
+    }
+}
+
+void printCode(Node nodes[], int root, int code[], int top) {
+    if (nodes[root].left == -1 && nodes[root].right == -1) {
+        cout << nodes[root].ch << ": ";
+        for (int i = 0; i < top; i++)
+            cout << code[i];
+        cout << endl;
+        return;
+    }
+
+    if (nodes[root].left != -1) {
+        code[top] = 0;
+        printCode(nodes, nodes[root].left, code, top + 1);
+    }
+
+    if (nodes[root].right != -1) {
+        code[top] = 1;
+        printCode(nodes, nodes[root].right, code, top + 1);
+    }
+}
+
+int main() {
+    int n;
+    cout << "Enter number of characters: ";
+    cin >> n;
+
+    Node nodes[MAX];
+
+    cout << "Enter characters:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> nodes[i].ch;
+    }
+
+    cout << "Enter frequencies:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> nodes[i].freq;
+        nodes[i].left = nodes[i].right = -1;
+    }
+
+    int totalNodes = n;
+
+    while (true) {
+        int min1, min2;
+        findTwoMin(nodes, totalNodes, min1, min2);
+
+        if (min2 == -1) break;
+
+        nodes[totalNodes].ch = '-';
+        nodes[totalNodes].freq = nodes[min1].freq + nodes[min2].freq;
+        nodes[totalNodes].left = min1;
+        nodes[totalNodes].right = min2;
+
+        nodes[min1].freq = -1;
+        nodes[min2].freq = -1;
+
+        totalNodes++;
+    }
+
+    int root = totalNodes - 1;
+    int code[MAX];
+
+    cout << "\nHuffman Codes:\n";
+    printCode(nodes, root, code, 0);
+
+    return 0;
+}

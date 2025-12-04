@@ -1,0 +1,13 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+double a, b, h;
+
+cout << "Enter an three numbers: ";
+cin >> a >> b >> h;
+double area = ((a + b) * h) / 2.0;
+cout << fixed << setprecision(2);
+cout << "Area of trapezium = " << area << endl;
+}

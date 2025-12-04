@@ -1,0 +1,31 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+vector<int> arr = {1, 2, 3, 7, 5};
+int n = arr.size();
+int targetSum = 12;
+int sum = 0, start = 0;
+bool found = false;
+for (int end = 0; end < n; end++) {
+sum += arr[end];
+while (sum > targetSum && start <=
+end) {
+sum -= arr[start++];
+}
+if (sum == targetSum) {
+found = true;
+
+break;
+}
+}
+if (found)
+cout << "Subarray with given sum
+exists." << endl;
+else
+cout << "No subarray with given sum
+exists." << endl;
+}
+
+Total Time Complexity: O(n) and space
+O(1)

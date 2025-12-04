@@ -1,0 +1,26 @@
+#include <iostream>
+#include <vector>
+#include <unordered_set>
+using namespace std;
+int main() {
+vector<int> arr = {1, 2, 3, 4, 5, 3, 6, 7};
+unordered_set<int> seen;
+int firstRepeat = -1;
+
+for (int num : arr) {
+if (seen.count(num)) {
+firstRepeat = num;
+break;
+}
+seen.insert(num);
+}
+if (firstRepeat != -1)
+cout << "First repeated element: " <<
+firstRepeat << endl;
+else
+cout << "No repeated elements found."
+<< endl;
+}
+
+Total Time Complexity: O(n) and space
+O(1)

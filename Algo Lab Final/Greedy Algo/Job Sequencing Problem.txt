@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+
+struct Job {
+int id;
+int deadline;
+int profit;
+};
+void sortByProfit(Job jobs[], int n) {
+for (int i = 0; i < n - 1; i++) {
+for (int j = 0; j < n - i - 1; j++) {
+if (jobs[j].profit < jobs[j + 1].profit) {
+Job temp = jobs[j];
+jobs[j] = jobs[j + 1];
+
+
+jobs[j + 1] = temp;
+}
+}
+}
+}
+int main() {
+int n;
+cout << "Enter number of jobs: ";
+cin >> n;
+Job jobs[100];
+cout << "Enter job ID, deadline, profit:\n";
+for (int i = 0; i < n; i++) {
+cin >> jobs[i].id >> jobs[i].deadline >> jobs[i].profit;
+}
+sortByProfit(jobs, n);
+int maxDeadline = 0;
+for (int i = 0; i < n; i++) {
+if (jobs[i].deadline > maxDeadline)
+maxDeadline = jobs[i].deadline;
+}
+int slot[100];
+bool filled[100];
+for (int i = 0; i < maxDeadline; i++) {
+
+
+filled[i] = false;
+slot[i] = -1;
+}
+int totalProfit = 0;
+for (int i = 0; i < n; i++) {
+for (int j = jobs[i].deadline - 1; j >= 0; j--) {
+if (!filled[j]) {
+slot[j] = jobs[i].id;
+filled[j] = true;
+totalProfit += jobs[i].profit;
+break;
+}
+}
+}
+cout << "\nScheduled Jobs:\n";
+for (int i = 0; i < maxDeadline; i++) {
+if (filled[i]) {
+cout << "Slot " << i + 1 << ": Job " << slot[i] << endl;
+}
+}
+cout << "\nTotal Profit = " << totalProfit << endl;
+}
